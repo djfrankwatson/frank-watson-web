@@ -1,0 +1,55 @@
+# Publiceert de website automatisch naar Combell.
+#
+# Wanneer: elke keer dat er iets verandert in de map public/ op de branch main,
+#          of met de hand via Actions -> "Deploy naar Combell" -> Run workflow.
+# Wat:     de inhoud van public/ gaat via FTPS naar je webmap bij Combell.
+#
+# Nodig (GitHub -> Settings -> Secrets and variables -> Actions -> New repository secret):
+#   FTP_SERVER      bv. ftp.frankwatson.be  (zie Combell-paneel, FTP)
+#   FTP_USERNAME    je FTP-gebruikersnaam
+#   FTP_PASSWORD    je FTP-wachtwoord
+#   FTP_SERVER_DIR  (optioneel) de webmap, standaard ./www/  - bv. ./httpdocs/
+#
+# Er worden alleen bestanden geüpload of bijgewerkt. Bestanden die al op de server
+# staan maar niet in public/, worden NIET verwijderd.
+
+name: Deploy naar Combell
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-combell
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload naar Combell
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+
+      - name: Website uploaden via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./public/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './www/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            public/**
+            **/*.bak*
+            server.js
+            Dockerfile
+            package.json
+            README.md
