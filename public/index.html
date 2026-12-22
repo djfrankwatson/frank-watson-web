@@ -105,6 +105,14 @@
 
   .music{background:var(--bg)}
   .embed-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;transition:box-shadow .25s,border-color .25s}
+  .feeds{display:grid;gap:16px;align-items:start}
+  @media(min-width:860px){.feeds{grid-template-columns:1fr 1fr}}
+  .feeds .embed-frame{container-type:inline-size;margin-bottom:0}
+  .feeds iframe{display:block}
+  .consent-cover{align-content:center}
+  button.consent-accept{background:var(--purple2);color:#fff;cursor:pointer}
+  .feed-ig iframe{height:calc(160px + 66.7cqw)}
+  .feed-tt iframe{height:476px}
   .embed-frame:hover{border-color:var(--purple);box-shadow:0 0 30px rgba(168,85,247,.3)}
 
   .disco{background:linear-gradient(180deg,var(--bg2),var(--bg))}
@@ -396,6 +404,31 @@
   </div>
 </section>
 
+<!-- Both feeds update by themselves: Instagram and TikTok show the newest posts. -->
+<section class="social" id="social">
+  <div class="wrap reveal">
+    <div class="eyebrow">Latest posts</div>
+    <h2>Follow Frank</h2>
+    <div class="feeds">
+      <div class="embed-frame consent-embed feed-ig">
+        <iframe title="Latest posts by Frank Watson on Instagram" width="100%" frameborder="0" loading="lazy" allow="encrypted-media; fullscreen"
+          data-src="https://www.instagram.com/djfrankwatson_1/embed/"></iframe>
+        <div class="consent-cover"><p>The Instagram feed is blocked until you accept cookies.</p><div class="cc-btns"><button type="button" class="btn ghost consent-accept">Accept &amp; load</button><a class="btn ghost" href="https://www.instagram.com/djfrankwatson_1/" target="_blank" rel="noopener" aria-label="Instagram">Open on Instagram</a></div></div>
+      </div>
+      <div class="embed-frame consent-embed feed-tt">
+        <iframe title="Latest posts by Frank Watson on TikTok" width="100%" frameborder="0" loading="lazy" allow="encrypted-media; fullscreen"
+          data-src="https://www.tiktok.com/embed/@djfrankwatson_official"></iframe>
+        <div class="consent-cover"><p>The TikTok feed is blocked until you accept cookies.</p><div class="cc-btns"><button type="button" class="btn ghost consent-accept">Accept &amp; load</button><a class="btn ghost" href="https://www.tiktok.com/@djfrankwatson_official" target="_blank" rel="noopener" aria-label="TikTok">Open on TikTok</a></div></div>
+      </div>
+    </div>
+    <div class="cta" style="justify-content:flex-start;margin-top:22px">
+      <a class="btn ghost" href="https://www.instagram.com/djfrankwatson_1/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost" href="https://www.tiktok.com/@djfrankwatson_official" target="_blank" rel="noopener">TikTok</a>
+      <a class="btn ghost" href="https://www.facebook.com/deejayfrankwatson" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap reveal">
     <div class="eyebrow">Booking &amp; contact</div>
@@ -424,7 +457,7 @@
   <div class="cookie-inner">
     <div class="cookie-txt">
       <strong>Cookies &amp; players</strong>
-      This site embeds players from SoundCloud &amp; Mixcloud that may set cookies once loaded. Visitor statistics are cookieless and anonymous - no advertising or cross-site tracking. Read the <a href="#" id="cookie-policy-link">cookie policy</a>.
+      This site embeds players and feeds from SoundCloud, Mixcloud, Instagram &amp; TikTok that may set cookies once loaded. Visitor statistics are cookieless and anonymous - no advertising or cross-site tracking. Read the <a href="#" id="cookie-policy-link">cookie policy</a>.
     </div>
     <div class="cookie-btns">
       <button type="button" class="btn ghost" id="cookie-decline">Decline</button>
@@ -436,8 +469,8 @@
   <div class="cm-box">
     <h3>Cookie &amp; privacy notice</h3>
     <p>This website is intentionally minimal and does <b>not</b> use advertising or cross-site tracking cookies, and does not profile visitors. Visitor statistics are cookieless and anonymous.</p>
-    <p><b>Embedded players.</b> The Music section can embed players from <b>SoundCloud</b> and <b>Mixcloud</b>. When loaded, those third parties may set their own cookies and receive your IP address under their own privacy policies - which is why the players stay blocked until you press <b>Accept</b>.</p>
-    <p><b>Your choice.</b> "Decline" keeps the players blocked and stores only a small technical preference in your browser (local storage) so we remember your choice. You can change or withdraw it anytime via "Cookie settings" in the footer.</p>
+    <p><b>Embedded players and feeds.</b> The Music section can embed players from <b>SoundCloud</b> and <b>Mixcloud</b>, and the Follow section can show my latest posts from <b>Instagram</b> and <b>TikTok</b>. When loaded, those third parties may set their own cookies and receive your IP address under their own privacy policies - which is why they stay blocked until you press <b>Accept</b>.</p>
+    <p><b>Your choice.</b> "Decline" keeps the players and feeds blocked and stores only a small technical preference in your browser (local storage) so we remember your choice. You can change or withdraw it anytime via "Cookie settings" in the footer.</p>
     <p><b>Booking e-mail.</b> If you contact us by e-mail, your message is used only to reply to your request.</p>
     <p>Questions? <a href="mailto:ccrs@telenet.be" style="color:var(--purple)">ccrs@telenet.be</a> · <a href="privacy.html" style="color:var(--purple)">Full privacy policy</a></p>
     <button type="button" class="btn primary cm-close" id="cm-close">Got it</button>
@@ -565,7 +598,7 @@
 
   // cookie consent - gate SoundCloud/Mixcloud embeds until opt-in
   (function(){
-    var KEY='fw_consent',banner=document.getElementById('cookie');
+    var KEY='fw_consent_v2',banner=document.getElementById('cookie');
     function loadEmbeds(){document.querySelectorAll('iframe[data-src]').forEach(function(f){var d=f.getAttribute('data-src');if(d)f.src=d;});document.querySelectorAll('.consent-cover').forEach(function(c){c.style.display='none';});}
     function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
     function set(v){try{localStorage.setItem(KEY,v);}catch(e){}if(banner)banner.hidden=true;if(v==='accepted')loadEmbeds();}
