@@ -119,6 +119,8 @@
   .feed-yt iframe{height:auto;aspect-ratio:16/9;min-height:210px}
   .embed-frame:hover{border-color:var(--purple);box-shadow:0 0 30px rgba(168,85,247,.3)}
 
+  .playlist{background:var(--bg2)}
+  .playlist iframe{display:block}
   .disco{background:linear-gradient(180deg,var(--bg2),var(--bg))}
   .rel{display:flex;align-items:baseline;gap:16px;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s,transform .2s}
   .rel:hover{background:rgba(168,85,247,.07);transform:translateX(4px)}
@@ -330,6 +332,23 @@
   </div>
 </section>
 
+<!-- Spotify playlist "Nu op repeat". Follows the playlist itself: add tracks on Spotify, nothing to maintain here. -->
+<section class="playlist" id="playlist">
+  <div class="wrap reveal">
+    <div class="eyebrow">My playlist</div>
+    <h2>Nu op repeat</h2>
+    <p style="color:var(--muted);max-width:660px;margin:-6px 0 26px;font-size:16px">On repeat right now: the trance tracks I can't stop playing.</p>
+    <div class="embed-frame consent-embed">
+      <iframe title="Nu op repeat - Spotify playlist by Frank Watson" width="100%" height="480" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        data-src="https://open.spotify.com/embed/playlist/2DHUd8BqhoWWAynxh8kUHP?theme=0"></iframe>
+      <div class="consent-cover"><p>The Spotify player is blocked until you accept cookies.</p><div class="cc-btns"><button type="button" class="btn ghost consent-accept">Accept &amp; load</button><a class="btn ghost" href="https://open.spotify.com/playlist/2DHUd8BqhoWWAynxh8kUHP" target="_blank" rel="noopener">Open on Spotify</a></div></div>
+    </div>
+    <div class="cta" style="justify-content:flex-start;margin-top:6px">
+      <a class="btn ghost" href="https://open.spotify.com/playlist/2DHUd8BqhoWWAynxh8kUHP" target="_blank" rel="noopener">Follow the playlist</a>
+    </div>
+  </div>
+</section>
+
 <section class="disco" id="disco">
   <div class="wrap reveal">
     <div class="eyebrow">Singles &amp; EPs</div>
@@ -472,7 +491,7 @@
   <div class="cookie-inner">
     <div class="cookie-txt">
       <strong>Cookies &amp; players</strong>
-      This site embeds players and feeds from SoundCloud, Mixcloud, YouTube, Instagram &amp; TikTok that may set cookies once loaded. Visitor statistics are cookieless and anonymous - no advertising or cross-site tracking. Read the <a href="#" id="cookie-policy-link">cookie policy</a>.
+      This site embeds players and feeds from SoundCloud, Mixcloud, Spotify, YouTube, Instagram &amp; TikTok that may set cookies once loaded. Visitor statistics are cookieless and anonymous - no advertising or cross-site tracking. Read the <a href="#" id="cookie-policy-link">cookie policy</a>.
     </div>
     <div class="cookie-btns">
       <button type="button" class="btn ghost" id="cookie-decline">Decline</button>
@@ -484,7 +503,7 @@
   <div class="cm-box">
     <h3>Cookie &amp; privacy notice</h3>
     <p>This website is intentionally minimal and does <b>not</b> use advertising or cross-site tracking cookies, and does not profile visitors. Visitor statistics are cookieless and anonymous.</p>
-    <p><b>Embedded players and feeds.</b> The Music section can embed players from <b>SoundCloud</b> and <b>Mixcloud</b>, and the Follow section can show my latest posts and videos from <b>YouTube</b>, <b>Instagram</b> and <b>TikTok</b>. When loaded, those third parties may set their own cookies and receive your IP address under their own privacy policies - which is why they stay blocked until you press <b>Accept</b>.</p>
+    <p><b>Embedded players and feeds.</b> The Music section can embed players from <b>SoundCloud</b> and <b>Mixcloud</b>, the playlist section a player from <b>Spotify</b>, and the Follow section can show my latest posts and videos from <b>YouTube</b>, <b>Instagram</b> and <b>TikTok</b>. When loaded, those third parties may set their own cookies and receive your IP address under their own privacy policies - which is why they stay blocked until you press <b>Accept</b>.</p>
     <p><b>Your choice.</b> "Decline" keeps the players and feeds blocked and stores only a small technical preference in your browser (local storage) so we remember your choice. You can change or withdraw it anytime via "Cookie settings" in the footer.</p>
     <p><b>Booking e-mail.</b> If you contact us by e-mail, your message is used only to reply to your request.</p>
     <p>Questions? <a href="mailto:ccrs@telenet.be" style="color:var(--purple)">ccrs@telenet.be</a> · <a href="privacy.html" style="color:var(--purple)">Full privacy policy</a></p>
@@ -613,7 +632,7 @@
 
   // cookie consent - gate SoundCloud/Mixcloud embeds until opt-in
   (function(){
-    var KEY='fw_consent_v3',banner=document.getElementById('cookie');
+    var KEY='fw_consent_v4',banner=document.getElementById('cookie');
     function loadEmbeds(){document.querySelectorAll('iframe[data-src]').forEach(function(f){var d=f.getAttribute('data-src');if(d)f.src=d;});document.querySelectorAll('.consent-cover').forEach(function(c){c.style.display='none';});}
     function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
     function set(v){try{localStorage.setItem(KEY,v);}catch(e){}if(banner)banner.hidden=true;if(v==='accepted')loadEmbeds();}
