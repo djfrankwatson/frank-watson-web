@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const stats = require('./stats-api');
 
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const UPLOADS = path.join(DATA_DIR, 'uploads');
@@ -298,6 +299,10 @@ async function route(req, res, url) {
   if (key === 'GET /api/admin/content') {
     const c = content();
     return json(res, 200, { content: c, rev: revOf(c), storage: storage(), versions: versions().map((f) => parseInt(f, 10)) });
+  }
+
+  if (key === 'GET /api/admin/stats') {
+    return json(res, 200, await stats.report(new URL(req.url, 'http://x').searchParams.get('range')));
   }
 
   if (key === 'PUT /api/admin/content') {

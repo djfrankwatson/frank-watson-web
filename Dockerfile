@@ -4,7 +4,7 @@ FROM node:20-alpine
 WORKDIR /app
 
 # No dependencies to install; copy app files
-COPY package.json server.js admin-api.js content.default.json ./
+COPY package.json server.js admin-api.js stats-api.js timezones.json content.default.json ./
 COPY admin ./admin
 COPY public ./public
 

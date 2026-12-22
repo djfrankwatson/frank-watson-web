@@ -11,6 +11,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const admin = require('./admin-api');
+const stats = require('./stats-api');
 
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -45,7 +46,7 @@ function sendFile(res, filePath) {
   const ext = path.extname(filePath).toLowerCase();
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400',
+    'Cache-Control': ext === '.html' || ext === '.js' ? 'no-cache' : 'public, max-age=86400',
     'X-Content-Type-Options': 'nosniff'
   });
   fs.createReadStream(filePath).pipe(res);
@@ -92,16 +93,20 @@ const server = http.createServer((req, res) => {
   } catch (_) {
     urlPath = '/';
   }
+  if (urlPath === '/api/stats') return stats.collect(req, res, admin.signedIn(req)); // own visits don't count
   if (urlPath.startsWith('/api/admin/')) return admin.handle(req, res, urlPath);
 
   if (urlPath === '/admin' || urlPath === '/admin.html') return sendAdmin(res, 'panel.html');
+  if (urlPath === '/admin-dashboard.js') return sendFile(res, path.join(__dirname, 'admin', 'dashboard.js'));
   if (urlPath === '/admin-stats.html') {
-    if (admin.signedIn(req)) return sendAdmin(res, 'stats.html');
     res.writeHead(302, { Location: '/admin.html', 'Cache-Control': 'no-store' });
     return res.end();
   }
 
-  if (urlPath === '/' || urlPath === '' || urlPath === '/index.html') return sendIndex(res);
+  if (urlPath === '/' || urlPath === '' || urlPath === '/index.html') {
+    stats.crawler(req);
+    return sendIndex(res);
+  }
   if (PRIVATE.test(urlPath)) {
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     return res.end('Not found');

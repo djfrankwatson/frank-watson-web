@@ -14,6 +14,7 @@ frank-watson-web/
 ├─ admin/             # admin panel pages
 ├─ content.default.json  # starting content
 ├─ admin-api.js       # login, saving, posters
+├─ stats-api.js       # anonymous visitor statistics
 ├─ server.js          # web server (Node built-ins only, no npm deps)
 ├─ package.json       # start script + Node engine
 ├─ Dockerfile         # container build for Coolify
