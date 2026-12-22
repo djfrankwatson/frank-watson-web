@@ -314,6 +314,20 @@
   </div>
 </section>
 
+<!-- Filled automatically with the newest uploads on Mixcloud. Nothing to maintain here. -->
+<section class="mixes" id="mixes">
+  <div class="wrap reveal">
+    <div class="eyebrow">Sets &amp; episodes</div>
+    <h2>Latest mixes</h2>
+    <div class="xr-grid" id="xr-grid">
+      <div class="xr-load">Loading latest mixes&hellip;</div>
+    </div>
+    <div class="cta" style="justify-content:flex-start;margin-top:22px">
+      <a class="btn ghost" href="https://www.mixcloud.com/DJ_Frank_Watson/" target="_blank" rel="noopener">All mixes</a>
+    </div>
+  </div>
+</section>
+
 <section class="disco" id="disco">
   <div class="wrap reveal">
     <div class="eyebrow">Singles &amp; EPs</div>
@@ -325,28 +339,17 @@
 <section class="radio" id="radio">
   <div class="wrap reveal">
     <div class="eyebrow">Weekly residency</div>
-    <h2>X-Ray FM sessions</h2>
+    <h2>X-Ray FM</h2>
 
     <div class="xr-head">
       <div class="xr-live">
         <span class="dot" id="xr-dot"></span>
         <span id="xr-status">Every Friday &amp; Saturday evening</span>
       </div>
-      <p class="xr-sub">Frank hosts a weekly trance hour on X-Ray FM &mdash; online, on <b>106.8 FM</b> and on <b>DAB+</b> across West Flanders. Every session is archived, so you can catch up any time.</p>
+      <p class="xr-sub">Frank hosts a weekly trance hour on X-Ray FM &mdash; online, on <b>106.8 FM</b> and on <b>DAB+</b> across West Flanders.</p>
       <div class="xr-btns">
         <a class="btn primary" href="https://x-rayfm.be" target="_blank" rel="noopener" data-store="Radio" data-track="X-Ray FM live">Listen live</a>
-        <a class="btn ghost" href="https://www.mixcloud.com/DJ_Frank_Watson/" target="_blank" rel="noopener">All sessions</a>
       </div>
-    </div>
-
-    <!-- =================================================================
-         LATEST SESSIONS
-         Filled automatically from your Mixcloud account. If Mixcloud is
-         unreachable, the fallback list further down in the page script
-         is shown instead. Nothing to maintain here.
-         ================================================================= -->
-    <div class="xr-grid" id="xr-grid">
-      <div class="xr-load">Loading latest sessions&hellip;</div>
     </div>
 
     <!-- =================================================================
@@ -707,7 +710,7 @@
 </script>
 <script>
 /* ==================================================================
-   SHOWS + X-RAY FM SESSIONS
+   SHOWS + LATEST MIXES
    ==================================================================
    >>> Edit shows in the admin panel (/admin.html). server.js fills
        the GIGS list below. Past dates disappear on their own.
@@ -726,7 +729,7 @@
 
   // Shown if Mixcloud can't be reached. Safe to leave as is.
   var FALLBACK = [
-    { title: 'Trance hour on X-Ray FM', url: 'https://www.mixcloud.com/DJ_Frank_Watson/', when: '' }
+    { title: 'All mixes on Mixcloud', url: 'https://www.mixcloud.com/DJ_Frank_Watson/', when: '' }
   ];
 
   function esc(t) {

@@ -140,7 +140,7 @@ function ipOf(req) {
   return String(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
 }
 
-const SECTIONS = new Set(['top', 'about', 'music', 'disco', 'radio', 'shows', 'social', 'contact']);
+const SECTIONS = new Set(['top', 'about', 'music', 'mixes', 'disco', 'radio', 'shows', 'social', 'contact']);
 const rate = new Map();
 setInterval(() => rate.clear(), 60000).unref();
 
