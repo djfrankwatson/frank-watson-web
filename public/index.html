@@ -46,7 +46,9 @@
   nav ul a{font-family:'Oswald';text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:var(--muted);transition:color .2s;position:relative}
   nav ul a:hover,nav ul a.active{color:var(--text)}
   nav ul a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--purple),var(--magenta));border-radius:2px}
-  @media(max-width:560px){nav ul{gap:13px}nav ul a{font-size:11px;letter-spacing:.06em}nav .brand{font-size:13px}}
+  @media(max-width:560px){nav.wrap{padding:0 16px;gap:10px}nav .brand{font-size:13px;letter-spacing:.08em;gap:4px}nav .brand .eq{display:none}
+    nav ul{gap:clamp(8px,3.2vw,15px)}nav ul a{font-size:12px;letter-spacing:.03em;padding:14px 0}nav ul a.active::after{bottom:8px}}
+  @media(max-width:359px){nav .brand{font-size:11px;letter-spacing:.03em}nav ul a{font-size:11px;letter-spacing:0}}
 
   .eq{display:inline-flex;gap:3px;height:16px;align-items:flex-end}
   .eq i{width:3px;height:40%;background:linear-gradient(var(--cyan),var(--magenta));border-radius:2px;animation:eq .9s ease-in-out infinite}
