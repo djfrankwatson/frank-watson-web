@@ -11,7 +11,10 @@ frank-watson-web/
 │  ├─ index.html
 │  ├─ hero.jpg        # logo artwork
 │  └─ artist.jpg      # press photo
-├─ server.js          # static file server (Node built-ins only, no npm deps)
+├─ admin/             # admin panel pages
+├─ content.default.json  # starting content
+├─ admin-api.js       # login, saving, posters
+├─ server.js          # web server (Node built-ins only, no npm deps)
 ├─ package.json       # start script + Node engine
 ├─ Dockerfile         # container build for Coolify
 ├─ .dockerignore
@@ -49,7 +52,14 @@ You can use **either** the Nixpacks buildpack **or** the Dockerfile.
 4. **Deploy.**
 
 ### Environment variables
-- `PORT` — injected automatically by Coolify. No other variables required.
+- `PORT` — injected automatically by Coolify.
+- `ADMIN_PASSWORD` — password for the admin panel, 12+ characters. Without it the panel stays closed.
+- `DATA_DIR` — where saved content and posters live (`/data` in the Dockerfile). With Nixpacks, set it to `/data` yourself.
+
+### Persistent storage (required for the admin panel)
+Add a **Volume Mount** with destination `/data` under the app's Persistent Storage. Without it, a redeploy wipes everything saved in the panel.
 
 ## Editing the site
-All content lives in `public/index.html`. Replace `public/hero.jpg` / `public/artist.jpg` to swap the logo or photo. No build step — changes are live on the next deploy.
+Shows, releases, biography and tagline: sign in at `/admin.html`. Changes are live immediately, no deploy needed.
+`content.default.json` holds the starting content and is only used until the first save in the panel.
+Everything else lives in `public/index.html`. Keep the `fw:` markers there: the server fills in the content at those spots.

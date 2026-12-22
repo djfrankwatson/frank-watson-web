@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Beheer · Frank Watson</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>" />
+<style>
+  @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url('fonts/oswald-500.woff2') format('woff2')}
+  @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url('fonts/oswald-700.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('fonts/inter-400.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url('fonts/inter-600.woff2') format('woff2')}
+  :root{--bg:#07040d;--card:#150d22;--field:#0c0716;--purple:#a855f7;--purple2:#7c3aed;--cyan:#22d3ee;
+    --text:#ece7f5;--muted:#a99fc0;--line:rgba(168,85,247,.26);--red:#ff8296;--amber:#ffd27a;color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font:400 16px/1.5 'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:120px}
+  a{color:var(--cyan)}
+  h1,h2{font-family:'Oswald',sans-serif;font-weight:700;line-height:1.15}
+  h2{font-size:26px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  button,input,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:10px;
+    border:1px solid var(--line);background:transparent;color:var(--text);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--purple)}
+  .btn.primary{background:var(--purple2);border-color:var(--purple2);color:#fff}
+  .btn.primary:hover{background:#8b4bf5}
+  .btn.danger{color:var(--red)}
+  .btn:disabled{opacity:.45;cursor:default}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
+  label small{font-weight:400;color:var(--muted)}
+  input,textarea{display:block;width:100%;margin-top:6px;min-height:46px;padding:11px 13px;border-radius:10px;background:var(--field);border:1px solid var(--line);font-weight:400}
+  textarea{resize:vertical;min-height:88px;field-sizing:content}
+  .hint{color:var(--muted);font-size:14px}
+
+  #gate{min-height:100svh;display:grid;place-items:center;padding:20px}
+  #gate form{width:100%;max-width:360px}
+  #gate h1{font-size:34px;margin-bottom:22px}
+  #gate .btn{width:100%}
+  .err{color:var(--red);font-size:14px;margin-top:12px;min-height:21px}
+
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+  header b{font:700 17px 'Oswald',sans-serif;letter-spacing:.08em}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex}
+  nav button{flex:1;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer}
+  nav button[aria-selected=true]{color:var(--text);border-color:var(--purple)}
+  .warn{margin-top:18px;padding:13px 15px;border-radius:10px;border:1px solid rgba(255,210,122,.45);color:var(--amber);font-size:15px}
+  section{padding-top:24px}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .sub{font:500 18px 'Oswald',sans-serif;margin:30px 0 10px}
+
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;padding:11px 14px;background:none;border:0;text-align:left;cursor:pointer}
+  .when{flex:0 0 58px;text-align:center;font:700 21px/1.1 'Oswald',sans-serif}
+  .when i{display:block;font:400 12px/1.4 'Inter',sans-serif;color:var(--muted);white-space:nowrap}
+  .row .t{flex:1;min-width:0}
+  .row .t b,.row .t span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .t span{color:var(--muted);font-size:14px}
+  .row img{width:44px;height:52px;object-fit:cover;border-radius:6px}
+  .row::after{content:"";flex:none;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 0}
+  .row[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+  .form{padding:16px 14px;border-top:1px solid var(--line)}
+  .two{display:grid;gap:0 14px}
+  @media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+  .acts{display:flex;flex-wrap:wrap;gap:8px}
+  .acts .danger{margin-left:auto}
+  .poster{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .poster img{width:76px;border-radius:8px}
+  .past{opacity:.72}
+  .ver{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .block{margin-bottom:34px}
+  .block p{margin-bottom:12px}
+
+  #bar{position:fixed;inset:auto 0 0;z-index:10;background:#1b102d;border-top:1px solid var(--purple);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+  #bar .wrap{display:flex;align-items:center;gap:10px}
+  #bar span{flex:1;font-size:14px;line-height:1.35}
+  #toast{position:fixed;left:16px;right:16px;bottom:92px;z-index:20;max-width:460px;margin:0 auto;padding:13px 16px;border-radius:10px;background:#ece7f5;color:#160c24;font-weight:600;font-size:15px}
+  #toast.bad{background:#ffc4cd}
+</style>
+</head>
+<body>
+
+<div id="gate" hidden>
+  <form id="login">
+    <h1>Beheer frankwatson.be</h1>
+    <div id="setup" class="warn" style="margin:0" hidden>Het paneel is nog niet ingesteld. Zet in Coolify de omgevingsvariabele ADMIN_PASSWORD (minstens 12 tekens) en deploy opnieuw.</div>
+    <div id="loginform">
+      <input type="text" name="username" value="frankwatson" autocomplete="username" hidden />
+      <label>Wachtwoord<input type="password" id="pw" autocomplete="current-password" required /></label>
+      <button class="btn primary">Aanmelden</button>
+      <div class="err" id="loginerr" role="alert"></div>
+    </div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header><div class="wrap"><b>FRANK WATSON</b><a class="btn" href="./" target="_blank" rel="noopener">Bekijk site</a></div></header>
+  <nav><div class="wrap" role="tablist">
+    <button role="tab" data-tab="shows">Shows</button>
+    <button role="tab" data-tab="releases">Muziek</button>
+    <button role="tab" data-tab="texts">Teksten</button>
+    <button role="tab" data-tab="more">Meer</button>
+  </div></nav>
+  <main class="wrap">
+    <div id="storage" class="warn" hidden></div>
+    <section id="shows"></section>
+    <section id="releases"></section>
+    <section id="texts"></section>
+    <section id="more"></section>
+  </main>
+</div>
+
+<div id="bar" hidden><div class="wrap">
+  <span>Nog niet online</span>
+  <button class="btn" id="undo">Annuleren</button>
+  <button class="btn primary" id="save">Zet online</button>
+</div></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden />
+<input type="file" id="backupfile" accept="application/json,.json" hidden />
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  var ONLINE = 'Je wijzigingen staan online.';
+  var data, saved, rev, versions = [], open = null, showPast = false, tab = 'shows', busy = false;
+
+  /* ---------- helpers ---------- */
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) {
+      if (k === 'on') Object.keys(props.on).forEach(function (e) { n.addEventListener(e, props.on[e]); });
+      else if (k in n && k !== 'list') n[k] = props[k]; else n.setAttribute(k, props[k]);
+    });
+    [].concat(kids || []).forEach(function (c) { if (c) n.append(c); });
+    return n;
+  }
+  function btn(label, fn, cls) { return el('button', { type: 'button', className: 'btn ' + (cls || ''), textContent: label, on: { click: fn } }); }
+
+  var toastTimer;
+  function toast(msg, bad) {
+    $('toast').textContent = msg; $('toast').className = bad ? 'bad' : ''; $('toast').hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').hidden = true; }, bad ? 7000 : 3500);
+  }
+
+  async function api(method, path, body, raw) {
+    var r;
+    try {
+      r = await fetch('api/admin/' + path, {
+        method: method, credentials: 'same-origin',
+        headers: Object.assign({ 'X-FW-Admin': '1' }, body && !raw ? { 'Content-Type': 'application/json' } : {}),
+        body: raw ? body : body && JSON.stringify(body)
+      });
+    } catch (e) { throw new Error('Geen verbinding met de server. Je wijzigingen staan nog op dit scherm.'); }
+    var j = await r.json().catch(function () { return {}; });
+    if (r.status === 401 && path !== 'login') { gate(); throw new Error('Meld je opnieuw aan. Je wijzigingen blijven bewaard zolang deze pagina open is.'); }
+    if (!r.ok) throw new Error(j.error || 'Er ging iets mis (' + r.status + ').');
+    return j;
+  }
+
+  function dirty() { return !!data && JSON.stringify(data) !== saved; }
+  function mark() {
+    $('bar').hidden = !dirty() || $('app').hidden;
+    if (dirty() && $('toast').textContent === ONLINE) $('toast').hidden = true;
+  }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  /* ---------- form fields ---------- */
+  function field(obj, key, label, opt) {
+    opt = opt || {};
+    var i = el(opt.area ? 'textarea' : 'input', { value: obj[key] || '', maxLength: opt.max || 600 });
+    if (!opt.area) i.type = opt.type || 'text';
+    if (opt.mode) i.inputMode = opt.mode;
+    if (opt.placeholder) i.placeholder = opt.placeholder;
+    i.dataset.key = key;
+    i.addEventListener('input', function () { obj[key] = i.value; mark(); if (opt.live) opt.live(); });
+    return el('label', {}, [label, opt.hint ? el('small', { textContent: ' ' + opt.hint }) : null, i]);
+  }
+
+  function item(obj, summary, form, cls) {
+    var isOpen = open === obj;
+    var row = el('button', { type: 'button', className: 'row', 'aria-expanded': String(isOpen), on: { click: function () { open = isOpen ? null : obj; draw(); } } });
+    var refresh = function () { row.replaceChildren.apply(row, summary(obj)); };
+    refresh();
+    return el('div', { className: 'item ' + (cls || '') }, [row, isOpen ? el('div', { className: 'form' }, form(obj, refresh)) : null]);
+  }
+
+  function remove(arr, obj, name) {
+    if (!confirm((name || 'Dit item') + ' verwijderen?')) return;
+    arr.splice(arr.indexOf(obj), 1); open = null; draw();
+  }
+
+  function add(arr, obj) {
+    arr.unshift(obj); open = obj; draw();
+    var f = document.querySelector('.form input'); if (f) f.focus();
+  }
+
+  /* ---------- shows ---------- */
+  function showRow(s) {
+    var p = s.date ? s.date.split('-') : null;
+    return [
+      el('span', { className: 'when' }, p ? [String(+p[2]), el('i', { textContent: MONTHS[p[1] - 1] + ' ' + p[0] })] : ['TBA']),
+      el('span', { className: 't' }, [el('b', { textContent: s.name || 'Nieuwe show' }), el('span', { textContent: s.info })]),
+      s.thumb || s.poster ? el('img', { src: s.thumb || s.poster, alt: '' }) : null
+    ].filter(Boolean);
+  }
+
+  function showForm(s, live) {
+    return [
+      el('div', { className: 'two' }, [
+        field(s, 'date', 'Datum', { type: 'date', hint: 'leeg = nog niet bekend', live: live }),
+        field(s, 'name', 'Naam van het event', { max: 160, live: live })
+      ]),
+      field(s, 'info', 'Info', { area: true, max: 400, hint: 'locatie, uur, line-up', live: live }),
+      el('div', { className: 'two' }, [
+        field(s, 'link', 'Link van de knop', { mode: 'url', placeholder: 'https://' }),
+        field(s, 'label', 'Tekst op de knop', { max: 30, placeholder: 'Tickets' })
+      ]),
+      el('div', { className: 'poster' }, [
+        s.poster ? el('img', { src: s.thumb || s.poster, alt: 'Poster' }) : null,
+        el('div', { className: 'acts' }, [
+          btn(s.poster ? 'Andere poster' : 'Poster toevoegen', function () { pickPoster(s); }),
+          s.poster ? btn('Poster weghalen', function () { if (s.link === s.poster) s.link = ''; s.poster = s.thumb = ''; draw(); }) : null
+        ])
+      ]),
+      el('div', { className: 'acts' }, [
+        btn('Dupliceren', function () { var c = Object.assign({}, s, { date: '' }); data.shows.push(c); open = c; draw(); }),
+        btn('Verwijderen', function () { remove(data.shows, s, s.name); }, 'danger')
+      ])
+    ];
+  }
+
+  function drawShows() {
+    var t = today();
+    // the show being edited stays put while its date changes
+    var next = data.shows.filter(function (s) { return !s.date || s.date >= t || s === open; });
+    var past = data.shows.filter(function (s) { return next.indexOf(s) < 0; });
+    next.sort(function (a, b) { return (a.name ? 1 : 0) - (b.name ? 1 : 0) || (a.date || '9999').localeCompare(b.date || '9999'); });
+    past.sort(function (a, b) { return b.date.localeCompare(a.date); });
+    var one = function (cls) { return function (s) { return item(s, showRow, showForm, cls); }; };
+    $('shows').replaceChildren.apply($('shows'), [
+      el('div', { className: 'head' }, [el('h2', { textContent: 'Shows' }),
+        btn('Show toevoegen', function () { add(data.shows, { date: '', name: '', info: '', link: '', label: '', poster: '', thumb: '' }); }, 'primary')])
+    ].concat(next.length ? next.map(one('')) : [el('p', { className: 'hint', textContent: 'Geen komende shows. Op je site staat nu een uitnodiging om je te boeken.' })],
+      past.length ? [el('div', { className: 'head', style: 'margin-top:26px' }, [
+        el('span', { className: 'hint', textContent: past.length + (past.length === 1 ? ' voorbije show' : ' voorbije shows') + ', niet zichtbaar op je site' }),
+        btn(showPast ? 'Verbergen' : 'Tonen', function () { showPast = !showPast; draw(); })])] : [],
+      showPast ? past.map(one('past')) : []));
+  }
+
+  /* ---------- posters: shrink on this device, then upload ---------- */
+  var posterFor = null;
+  function pickPoster(s) { posterFor = s; $('file').value = ''; $('file').click(); }
+
+  function shrink(img, max) {
+    var k = Math.min(1, max / Math.max(img.width, img.height));
+    var c = el('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    var x = c.getContext('2d'); x.fillStyle = '#07040d'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error('Deze afbeelding kan niet verwerkt worden.')); }, 'image/jpeg', 0.86); });
+  }
+
+  $('file').addEventListener('change', async function () {
+    var f = this.files[0], s = posterFor; if (!f || !s) return;
+    toast('Poster wordt geüpload…');
+    try {
+      var img = await createImageBitmap(f).catch(function () { throw new Error('Dit bestand is geen leesbare JPG, PNG of WebP.'); });
+      var big = await api('POST', 'image', await shrink(img, 1800), true);
+      var small = await api('POST', 'image', await shrink(img, 480), true);
+      if (!s.link || s.link === s.poster) { s.link = big.url; if (!s.label) s.label = 'More info'; }
+      s.poster = big.url; s.thumb = small.url;
+      draw(); toast('Poster toegevoegd. Tik op "Zet online" om hem te tonen.');
+    } catch (e) { toast(e.message, true); }
+  });
+
+  /* ---------- releases ---------- */
+  function relRow(r) {
+    return [el('span', { className: 'when', textContent: r.year || '–' }),
+      el('span', { className: 't' }, [el('b', { textContent: r.title || 'Nieuwe release' }), el('span', { textContent: [r.credit, r.label].filter(Boolean).join(' · ') })])];
+  }
+  function searchLinks(r) {
+    var q = ('Frank Watson ' + r.title + ' ' + r.credit.replace(/^\W*with\s+/i, '')).trim();
+    r.beatport = 'https://www.beatport.com/search?q=' + encodeURIComponent(q).replace(/%20/g, '+');
+    r.spotify = 'https://open.spotify.com/search/' + encodeURIComponent(q);
+  }
+  function relForm(r, live) {
+    var a = data.releases, i = a.indexOf(r);
+    function move(d) { a.splice(i, 1); a.splice(i + d, 0, r); draw(); }
+    var up = btn('Omhoog', function () { move(-1); }), down = btn('Omlaag', function () { move(1); });
+    up.disabled = i === 0; down.disabled = i === a.length - 1;
+    return [
+      el('div', { className: 'two' }, [
+        field(r, 'title', 'Titel', { max: 160, live: live }),
+        field(r, 'year', 'Jaar', { max: 4, mode: 'numeric', live: live }),
+        field(r, 'credit', 'Extra', { max: 200, placeholder: '- with DJ Jan', live: live }),
+        field(r, 'label', 'Label', { max: 160, live: live }),
+        field(r, 'beatport', 'Beatport-link', { mode: 'url', hint: 'leeg = geen knop' }),
+        field(r, 'spotify', 'Spotify-link', { mode: 'url', hint: 'leeg = geen knop' })
+      ]),
+      el('div', { className: 'acts' }, [
+        btn('Zoeklinks invullen', function () {
+          if (!r.title) return toast('Vul eerst de titel in.', true);
+          searchLinks(r); draw();
+        }), up, down,
+        btn('Verwijderen', function () { remove(a, r, r.title); }, 'danger')
+      ])
+    ];
+  }
+  function drawReleases() {
+    $('releases').replaceChildren.apply($('releases'), [
+      el('div', { className: 'head' }, [el('h2', { textContent: 'Muziek' }),
+        btn('Release toevoegen', function () { add(data.releases, { year: String(new Date().getFullYear()), title: '', credit: '', label: '', beatport: '', spotify: '' }); }, 'primary')])
+    ].concat(data.releases.map(function (r) { return item(r, relRow, relForm); })));
+  }
+
+  /* ---------- texts ---------- */
+  function drawTexts() {
+    $('texts').replaceChildren.apply($('texts'), [
+      el('div', { className: 'head' }, el('h2', { textContent: 'Teksten' })),
+      field(data, 'sub', 'Zin onder je logo', { area: true, max: 300 }),
+      el('div', { className: 'sub', textContent: 'Biografie' }),
+      el('p', { className: 'hint', style: 'margin-bottom:14px', textContent: 'Zet **sterretjes** rond woorden die vet moeten.' })
+    ].concat(data.bio.map(function (_, i) {
+      var f = field(data.bio, i, 'Alinea ' + (i + 1), { area: true, max: 3000 });
+      f.querySelector('textarea').rows = 6;
+      var kill = btn('Alinea ' + (i + 1) + ' verwijderen', function () { if (confirm('Alinea ' + (i + 1) + ' verwijderen?')) { data.bio.splice(i, 1); draw(); } }, 'danger');
+      return el('div', { style: 'margin-bottom:22px' }, [f, kill]);
+    }), [btn('Alinea toevoegen', function () { data.bio.push(''); draw(); })]));
+  }
+
+  /* ---------- more ---------- */
+  function drawMore() {
+    function when(v) { return new Date(v).toLocaleString('nl-BE', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+    $('more').replaceChildren(
+      el('div', { className: 'block' }, [el('h2', { textContent: 'Vorige versies', style: 'margin-bottom:10px' }),
+        versions.length ? null : el('p', { className: 'hint', textContent: 'Na je eerste wijziging kun je hier teruggaan naar een vorige versie.' })
+      ].concat(versions.map(function (v) {
+        return el('div', { className: 'ver' }, ['Tot ' + when(v), btn('Terugzetten', async function () {
+          if (dirty() && !confirm('Je niet-opgeslagen wijzigingen vervallen. Doorgaan?')) return;
+          try { data = (await api('GET', 'versions/' + v)).content; open = null; draw(); toast('Oude versie geladen. Controleer ze en tik op "Zet online".'); } catch (e) { toast(e.message, true); }
+        })]);
+      }))),
+      el('div', { className: 'block' }, [el('h2', { textContent: 'Back-up', style: 'margin-bottom:10px' }),
+        el('p', { className: 'hint', textContent: 'Bevat je shows, releases en teksten. Posters die je hier uploadde, zitten er niet in.' }),
+        el('div', { className: 'acts' }, [
+          btn('Back-up downloaden', function () {
+            var u = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+            el('a', { href: u, download: 'frankwatson-backup-' + today() + '.json' }).click();
+            setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+          }),
+          btn('Back-up laden', function () { $('backupfile').value = ''; $('backupfile').click(); })])]),
+      el('div', { className: 'block' }, [el('h2', { textContent: 'Statistieken', style: 'margin-bottom:10px' }),
+        el('p', { className: 'hint', textContent: 'Je bestaande statistiekenpagina. Die telt enkel bezoeken vanuit de browser die je nu gebruikt, niet die van je bezoekers.' }),
+        el('a', { className: 'btn', href: 'admin-stats.html', textContent: 'Open statistieken' })]),
+      btn('Afmelden', async function () {
+        if (dirty() && !confirm('Je niet-opgeslagen wijzigingen vervallen. Toch afmelden?')) return;
+        try { await api('POST', 'logout'); } catch (e) { return toast(e.message, true); }
+        data = null; location.reload();
+      }));
+  }
+  $('backupfile').addEventListener('change', async function () {
+    try {
+      var j = JSON.parse(await this.files[0].text());
+      if (!j || typeof j.sub !== 'string' || ![j.bio, j.shows, j.releases].every(Array.isArray)) throw 0;
+      data = { sub: j.sub, bio: j.bio, shows: j.shows, releases: j.releases }; open = null; draw();
+      toast('Back-up geladen. Controleer hem en tik op "Zet online".');
+    } catch (e) { toast('Dit is geen geldige back-up van dit paneel.', true); }
+  });
+
+  /* ---------- draw, save ---------- */
+  function draw() {
+    ({ shows: drawShows, releases: drawReleases, texts: drawTexts, more: drawMore })[tab]();
+    ['shows', 'releases', 'texts', 'more'].forEach(function (t) { $(t).hidden = t !== tab; });
+    document.querySelectorAll('nav button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
+    mark();
+  }
+  document.querySelectorAll('nav button').forEach(function (b) {
+    b.addEventListener('click', function () { tab = b.dataset.tab; open = null; draw(); scrollTo(0, 0); });
+  });
+
+  $('save').addEventListener('click', async function () {
+    if (busy) return;
+    busy = true; $('save').disabled = true;
+    var sent = JSON.stringify(data);
+    try {
+      var r = await api('PUT', 'content', { rev: rev, content: data });
+      rev = r.rev; versions = r.versions; saved = JSON.stringify(r.content);
+      if (JSON.stringify(data) === sent) { data = r.content; open = null; }
+      draw(); toast(ONLINE);
+    } catch (e) { toast(e.message, true); }
+    busy = false; $('save').disabled = false;
+  });
+  $('undo').addEventListener('click', function () {
+    if (!confirm('Alle wijzigingen sinds de laatste keer opslaan weggooien?')) return;
+    data = JSON.parse(saved); open = null; draw();
+  });
+  addEventListener('beforeunload', function (e) { if (dirty()) e.preventDefault(); });
+
+  /* ---------- login ---------- */
+  function gate(off) {
+    $('app').hidden = true; $('gate').hidden = false; $('bar').hidden = true;
+    $('setup').hidden = !off; $('loginform').hidden = !!off;
+    if (!off) $('pw').focus();
+  }
+  async function start() {
+    if (!dirty()) {
+      var r = await api('GET', 'content');
+      data = r.content; saved = JSON.stringify(data); rev = r.rev; versions = r.versions;
+      $('storage').hidden = r.storage === 'ok';
+      $('storage').textContent = r.storage === 'readonly'
+        ? 'Opslaan werkt nog niet: de server kan niet naar de opslagmap schrijven. Controleer Persistent Storage in Coolify.'
+        : 'Let op: je wijzigingen verdwijnen bij de volgende deploy. Voeg in Coolify Persistent Storage toe op /data.';
+    }
+    $('gate').hidden = true; $('app').hidden = false; draw();
+  }
+  $('login').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('loginerr').textContent = '';
+    try { await api('POST', 'login', { password: $('pw').value }); $('pw').value = ''; await start(); }
+    catch (err) { $('loginerr').textContent = err.message; }
+  });
+  (async function () {
+    try { var s = await api('GET', 'session'); if (s.signedIn) await start(); else gate(!s.enabled); }
+    catch (e) { gate(); $('loginerr').textContent = e.message; }
+  })();
+})();
+</script>
+</body>
+</html>

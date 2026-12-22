@@ -114,20 +114,8 @@
 </head>
 <body>
 
-<!-- ============ LOGIN ============ -->
-<div id="gate">
-  <form class="gatebox" id="gateform">
-    <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
-    <h1>Admin<span style="color:var(--purple)">.</span></h1>
-    <p>Frank Watson &mdash; site statistics</p>
-    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" autofocus />
-    <button type="submit" class="btn primary">Unlock</button>
-    <div class="err" id="err"></div>
-  </form>
-</div>
-
 <!-- ============ DASHBOARD ============ -->
-<div id="app">
+<div id="app" style="display:block">
   <div class="top"><div class="wrap topin">
     <div class="brand">Frank Watson <span>/ Stats</span></div>
     <div class="tools">
@@ -223,7 +211,7 @@
     <div class="foot">
       <span class="stamp" id="stamp"></span>
       <span class="sp"></span>
-      <button class="btn ghost" id="logout">Lock</button>
+      <a class="btn ghost" href="admin.html">Admin panel</a>
     </div>
   </main>
 </div>
@@ -234,46 +222,9 @@
 (function () {
   'use strict';
 
-  /* =================================================================
-     PASSWORD  —  change it by replacing the hash below.
-     Generate a new SHA-256 hash: open this page, press F12 → Console,
-     and run:  await fwHash('your-new-password')
-     Default password: trance2026
-     ================================================================= */
-  var PASS_HASH = 'c493a1ebddd87d2744a885687782a7ca71524eaa45210e9f1bc8d884b6fd6936';
   var STORE_KEY = 'fw_stats_v1';
 
-  async function sha256(str) {
-    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-  }
-  window.fwHash = sha256;
-
   var $ = function (id) { return document.getElementById(id); };
-
-  /* ---------------- gate ---------------- */
-  $('gateform').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var v = $('pw').value;
-    if (!v) return;
-    var h;
-    try { h = await sha256(v); }
-    catch (err) { $('err').textContent = 'Needs https:// or localhost to work.'; return; }
-    if (h === PASS_HASH) {
-      try { sessionStorage.setItem('fw_admin', '1'); } catch (e2) {}
-      open();
-    } else {
-      $('err').textContent = 'Wrong password.';
-      $('pw').value = '';
-    }
-  });
-
-  function open() { $('gate').style.display = 'none'; $('app').style.display = 'block'; render(); }
-  try { if (sessionStorage.getItem('fw_admin') === '1') open(); } catch (e) {}
-  $('logout').addEventListener('click', function () {
-    try { sessionStorage.removeItem('fw_admin'); } catch (e) {}
-    location.reload();
-  });
 
   /* ---------------- data ---------------- */
   function read() {
@@ -593,6 +544,7 @@
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
     render();
   });
+  render();
 })();
 </script>
 </body>
