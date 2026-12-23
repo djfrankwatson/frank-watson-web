@@ -4,7 +4,7 @@
   var RANGES = [['today', 'Vandaag'], ['7', '7 d'], ['30', '30 d'], ['90', '90 d'], ['365', '1 jaar'], ['all', 'Alles']];
   var TABS = [['sum', 'Overzicht'], ['src', 'Herkomst'], ['aud', 'Publiek'], ['use', 'Gedrag'], ['mus', 'Muziek en shows']];
   var DAYS = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
-  var SECT = { top: 'Startscherm', about: 'Biografie', music: 'Luisteren', mixes: 'Nieuwste mixes', playlist: 'Playlist', disco: 'Discografie', radio: 'Radio', shows: 'Shows', social: 'Sociale media', contact: 'Boeking' };
+  var SECT = { top: 'Startscherm', about: 'Biografie', music: 'Luisteren', mixes: 'Nieuwste mixes', videos: 'Video\'s', playlist: 'Playlist', disco: 'Discografie', radio: 'Radio', shows: 'Shows', social: 'Sociale media', contact: 'Boeking' };
   var PAGE = { '/': 'Homepage', '/50.html': 'Frank turns 50', '/privacy.html': 'Privacy' };
   var ACT = { music: 'Muzieklinks', show: 'Shows en tickets', out: 'Sociale en andere links', player: 'Spelers geladen (cookies aanvaard)', booking: 'Boekingsmail' };
   var range = '30', tab = 'sum', metric = 'visitors', D = null, host, api, el, wait = false, err = '', table = false, sort = 'date', timer;

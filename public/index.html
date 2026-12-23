@@ -115,8 +115,7 @@
   button.consent-accept{background:var(--purple2);color:#fff;cursor:pointer}
   .feed-ig iframe{height:calc(160px + 66.7cqw)}
   .feed-tt iframe{height:476px}
-  .feeds .feed-yt{grid-column:1/-1}
-  .feed-yt iframe{height:auto;aspect-ratio:16/9;min-height:210px}
+  .feed-yt iframe{display:block;height:auto;aspect-ratio:16/9;min-height:210px}
   .embed-frame:hover{border-color:var(--purple);box-shadow:0 0 30px rgba(168,85,247,.3)}
 
   .playlist{background:var(--bg2)}
@@ -332,6 +331,22 @@
   </div>
 </section>
 
+<!-- Plays the newest public videos of the YouTube channel. Nothing to maintain here. -->
+<section class="videos" id="videos">
+  <div class="wrap reveal">
+    <div class="eyebrow">On YouTube</div>
+    <h2>Videos</h2>
+    <div class="embed-frame consent-embed feed-yt">
+      <iframe title="Latest videos by Frank Watson on YouTube" width="100%" frameborder="0" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+        data-src="https://www.youtube-nocookie.com/embed/videoseries?list=UUbyzBowyUBzz2324wznZeWA"></iframe>
+      <div class="consent-cover"><p>The YouTube player is blocked until you accept cookies.</p><div class="cc-btns"><button type="button" class="btn ghost consent-accept">Accept &amp; load</button><a class="btn ghost" href="https://www.youtube.com/@frankwatson6257" target="_blank" rel="noopener" aria-label="YouTube">Open on YouTube</a></div></div>
+    </div>
+    <div class="cta" style="justify-content:flex-start;margin-top:6px">
+      <a class="btn ghost" href="https://www.youtube.com/@frankwatson6257" target="_blank" rel="noopener">All videos</a>
+    </div>
+  </div>
+</section>
+
 <!-- Spotify playlist "Nu op repeat". Follows the playlist itself: add tracks on Spotify, nothing to maintain here. -->
 <section class="playlist" id="playlist">
   <div class="wrap reveal">
@@ -432,17 +447,12 @@
   </div>
 </section>
 
-<!-- These update by themselves: newest Instagram and TikTok posts, newest public YouTube videos. -->
+<!-- These update by themselves: newest Instagram and TikTok posts. -->
 <section class="social" id="social">
   <div class="wrap reveal">
     <div class="eyebrow">Latest posts</div>
     <h2>Follow Frank</h2>
     <div class="feeds">
-      <div class="embed-frame consent-embed feed-yt">
-        <iframe title="Latest videos by Frank Watson on YouTube" width="100%" frameborder="0" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-          data-src="https://www.youtube-nocookie.com/embed/videoseries?list=UUbyzBowyUBzz2324wznZeWA"></iframe>
-        <div class="consent-cover"><p>The YouTube player is blocked until you accept cookies.</p><div class="cc-btns"><button type="button" class="btn ghost consent-accept">Accept &amp; load</button><a class="btn ghost" href="https://www.youtube.com/@frankwatson6257" target="_blank" rel="noopener" aria-label="YouTube">Open on YouTube</a></div></div>
-      </div>
       <div class="embed-frame consent-embed feed-ig">
         <iframe title="Latest posts by Frank Watson on Instagram" width="100%" frameborder="0" loading="lazy" allow="encrypted-media; fullscreen"
           data-src="https://www.instagram.com/djfrankwatson_1/embed/"></iframe>
@@ -503,7 +513,7 @@
   <div class="cm-box">
     <h3>Cookie &amp; privacy notice</h3>
     <p>This website is intentionally minimal and does <b>not</b> use advertising or cross-site tracking cookies, and does not profile visitors. Visitor statistics are cookieless and anonymous.</p>
-    <p><b>Embedded players and feeds.</b> The Music section can embed players from <b>SoundCloud</b> and <b>Mixcloud</b>, the playlist section a player from <b>Spotify</b>, and the Follow section can show my latest posts and videos from <b>YouTube</b>, <b>Instagram</b> and <b>TikTok</b>. When loaded, those third parties may set their own cookies and receive your IP address under their own privacy policies - which is why they stay blocked until you press <b>Accept</b>.</p>
+    <p><b>Embedded players and feeds.</b> The Music section can embed players from <b>SoundCloud</b> and <b>Mixcloud</b>, the playlist section a player from <b>Spotify</b>, the Videos section a player from <b>YouTube</b>, and the Follow section can show my latest posts from <b>Instagram</b> and <b>TikTok</b>. When loaded, those third parties may set their own cookies and receive your IP address under their own privacy policies - which is why they stay blocked until you press <b>Accept</b>.</p>
     <p><b>Your choice.</b> "Decline" keeps the players and feeds blocked and stores only a small technical preference in your browser (local storage) so we remember your choice. You can change or withdraw it anytime via "Cookie settings" in the footer.</p>
     <p><b>Booking e-mail.</b> If you contact us by e-mail, your message is used only to reply to your request.</p>
     <p>Questions? <a href="mailto:ccrs@telenet.be" style="color:var(--purple)">ccrs@telenet.be</a> · <a href="privacy.html" style="color:var(--purple)">Full privacy policy</a></p>
